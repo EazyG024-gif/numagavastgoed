@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { imgPath } from '@/lib/imgPath'
 
 const serviceLinks = [
   { href: '/verhuur',        label: 'Woning verhuren' },
@@ -44,11 +44,9 @@ export default function Footer() {
           {/* Merkkolom */}
           <div className="lg:col-span-2">
             <div className="mb-6">
-              <Image
-                src="/images/logo.jpg"
+              <img
+                src={imgPath('/images/logo.jpg')}
                 alt="Numaga Vastgoed"
-                width={160}
-                height={48}
                 className="h-10 w-auto object-contain brightness-0 invert opacity-90"
               />
             </div>

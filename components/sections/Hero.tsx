@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { motion } from 'framer-motion'
+import { imgPath } from '@/lib/imgPath'
 
 const ctaCards = [
   {
@@ -59,22 +59,16 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col justify-center overflow-hidden"
       aria-label="Hero sectie"
     >
-      {/* Achtergrondafbeelding */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-bg.png"
-          alt="Nijmegen straatbeeld"
-          fill
-          className="object-cover object-center"
-          priority
-          quality={90}
-        />
-      </div>
+      {/* Achtergrondafbeelding via CSS — werkt altijd correct met basePath */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${imgPath('/images/hero-bg.png')})` }}
+      />
 
-      {/* Overlay: donker links (tekst), bordeaux tint rechts */}
+      {/* Overlay: donker links → bordeaux tint rechts */}
       <div className="absolute inset-0 bg-hero-overlay" />
 
-      {/* Subtiel patroon */}
+      {/* Subtiel rasterpatroon */}
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{
@@ -85,12 +79,8 @@ export default function Hero() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 lg:pt-40 lg:pb-24">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
-          className="max-w-3xl"
-        >
+        <motion.div variants={container} initial="hidden" animate="visible" className="max-w-3xl">
+
           {/* Label */}
           <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6">
             <span className="w-8 h-px bg-gold-400/80" />
@@ -109,10 +99,7 @@ export default function Hero() {
           </motion.h1>
 
           {/* Subtitel */}
-          <motion.p
-            variants={fadeUp}
-            className="mt-6 text-white/80 text-xl leading-relaxed max-w-xl font-sans drop-shadow-sm"
-          >
+          <motion.p variants={fadeUp} className="mt-6 text-white/80 text-xl leading-relaxed max-w-xl font-sans drop-shadow-sm">
             Full-service vastgoedpartner in Nijmegen. Van verhuur en aanhuur
             tot professioneel vastgoedbeheer — wij ontzorgen u volledig.
           </motion.p>
@@ -149,12 +136,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Dienstkaarten */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
-          className="mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-4"
-        >
+        <motion.div variants={container} initial="hidden" animate="visible" className="mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {ctaCards.map((card) => (
             <motion.div key={card.title} variants={fadeUp}>
               <Link

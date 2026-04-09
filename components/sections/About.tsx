@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import { imgPath } from '@/lib/imgPath'
 
 const highlights = [
   {
@@ -45,17 +45,14 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-          {/* Afbeelding kolom */}
+          {/* Afbeeldingkolom */}
           <AnimatedSection variant="fadeLeft" className="relative order-last lg:order-first">
             <div className="relative">
-              {/* Kantoorpand Numaga */}
               <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-card-lg">
-                <Image
-                  src="/images/over-ons.png"
+                <img
+                  src={imgPath('/images/over-ons.png')}
                   alt="Numaga Vastgoed kantoor, Groesbeekseweg 2 Nijmegen"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
 
@@ -95,11 +92,9 @@ export default function About() {
             </p>
             <p className="body-md mb-10">
               Of u nu een woning wilt verhuren, op zoek bent naar een huurwoning, of uw vastgoed­
-              portfolio professioneel wilt laten beheren: bij Numaga staat u centraal. We werken
-              uitsluitend in het belang van onze klanten en bouwen daarmee langdurige relaties op.
+              portfolio professioneel wilt laten beheren: bij Numaga staat u centraal.
             </p>
 
-            {/* Highlights */}
             <div className="flex flex-col gap-5 mb-10">
               {highlights.map((h) => (
                 <div key={h.title} className="flex items-start gap-4">
@@ -121,9 +116,7 @@ export default function About() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
-              <a href="tel:0243605505" className="btn-outline-crimson">
-                Bel direct
-              </a>
+              <a href="tel:0243605505" className="btn-outline-crimson">Bel direct</a>
             </div>
           </AnimatedSection>
         </div>

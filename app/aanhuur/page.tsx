@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { imgPath } from '@/lib/imgPath'
 import PageHero  from '@/components/sections/PageHero'
 import CTABanner from '@/components/sections/CTABanner'
 import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/ui/AnimatedSection'
@@ -120,12 +120,10 @@ export default function AanhuurPage() {
 
             <AnimatedSection variant="fadeRight">
               <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-card-lg">
-                <Image
-                  src="/images/nijmegen-woning.png"
+                <img
+                  src={imgPath('/images/nijmegen-woning.png')}
                   alt="Karakteristiek pand in Nijmegen"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
             </AnimatedSection>
