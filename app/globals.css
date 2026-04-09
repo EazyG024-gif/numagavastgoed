@@ -15,15 +15,15 @@
   }
 
   body {
-    @apply bg-cream-100 text-navy-700 font-sans;
+    @apply bg-cream-100 text-dark-700 font-sans;
   }
 
   h1, h2, h3, h4 {
-    @apply font-serif;
+    @apply font-serif text-dark-700;
   }
 
   ::selection {
-    @apply bg-gold-500 text-white;
+    @apply bg-crimson-700 text-white;
   }
 
   ::-webkit-scrollbar {
@@ -35,94 +35,86 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-navy-700 rounded-full;
+    @apply bg-crimson-700 rounded-full;
   }
 }
 
 @layer components {
-  /* Divider line with gold accent */
+  /* Gouden streep onder secties */
   .divider-gold {
     @apply w-16 h-0.5 bg-gold-500 mb-6;
   }
 
-  /* Section label (small caps above heading) */
+  /* Sectielabel — bordeaux rood */
   .section-label {
-    @apply text-gold-500 text-xs font-sans font-semibold tracking-widest uppercase mb-3 block;
+    @apply text-crimson-700 text-xs font-sans font-semibold tracking-widest uppercase mb-3 block;
   }
 
-  /* Heading styles */
+  /* Koppen */
   .heading-xl {
-    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-navy-700 leading-tight;
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-dark-700 leading-tight;
   }
 
   .heading-lg {
-    @apply font-serif text-3xl md:text-4xl font-bold text-navy-700 leading-tight;
+    @apply font-serif text-3xl md:text-4xl font-bold text-dark-700 leading-tight;
   }
 
   .heading-md {
-    @apply font-serif text-2xl md:text-3xl font-bold text-navy-700 leading-tight;
+    @apply font-serif text-2xl md:text-3xl font-bold text-dark-700 leading-tight;
   }
 
   .heading-sm {
-    @apply font-serif text-xl md:text-2xl font-semibold text-navy-700 leading-snug;
+    @apply font-serif text-xl md:text-2xl font-semibold text-dark-700 leading-snug;
   }
 
-  /* Body text */
+  /* Bodytekst */
   .body-lg {
-    @apply font-sans text-lg text-navy-700/75 leading-relaxed;
+    @apply font-sans text-lg text-dark-600 leading-relaxed;
   }
 
   .body-md {
-    @apply font-sans text-base text-navy-700/70 leading-relaxed;
+    @apply font-sans text-base text-dark-500 leading-relaxed;
   }
 
   /* Focus ring */
   .focus-ring {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-700 focus-visible:ring-offset-2;
   }
 
-  /* Card base */
+  /* Card basis */
   .card-base {
     @apply bg-white rounded-2xl shadow-card transition-all duration-300 hover:shadow-card-lg;
   }
 
-  /* Button base */
+  /* Knoppen */
   .btn {
     @apply inline-flex items-center justify-center gap-2 font-sans font-semibold text-sm tracking-wide
            rounded-full px-7 py-3.5 transition-all duration-300 focus-ring cursor-pointer;
   }
 
   .btn-primary {
-    @apply btn bg-gold-500 text-white hover:bg-gold-600 hover:shadow-gold active:scale-[0.98];
+    @apply btn bg-crimson-700 text-white hover:bg-crimson-800 hover:shadow-crimson active:scale-[0.98];
   }
 
   .btn-secondary {
-    @apply btn bg-navy-700 text-white hover:bg-navy-800 hover:shadow-navy active:scale-[0.98];
+    @apply btn bg-dark-700 text-white hover:bg-dark-800 active:scale-[0.98];
   }
 
   .btn-outline {
-    @apply btn border-2 border-white text-white hover:bg-white hover:text-navy-700 active:scale-[0.98];
+    @apply btn border-2 border-white text-white hover:bg-white hover:text-crimson-700 active:scale-[0.98];
   }
 
-  .btn-outline-navy {
-    @apply btn border-2 border-navy-700 text-navy-700 hover:bg-navy-700 hover:text-white active:scale-[0.98];
+  .btn-outline-crimson {
+    @apply btn border-2 border-crimson-700 text-crimson-700 hover:bg-crimson-700 hover:text-white active:scale-[0.98];
   }
 
   .btn-ghost {
-    @apply btn text-navy-700 hover:bg-navy-700/5 active:scale-[0.98];
+    @apply btn text-dark-700 hover:bg-dark-700/5 active:scale-[0.98];
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-
-  .clip-diagonal {
-    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-  }
-
-  .clip-diagonal-bottom {
-    clip-path: polygon(0 5%, 100% 0%, 100% 100%, 0% 100%);
   }
 }

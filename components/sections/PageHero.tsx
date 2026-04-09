@@ -1,28 +1,27 @@
 import { ReactNode } from 'react'
 
 interface PageHeroProps {
-  label:    string
-  title:    string
+  label:       string
+  title:       string
   titleAccent?: string
-  subtitle: string
-  children?: ReactNode
+  subtitle:    string
+  children?:   ReactNode
 }
 
 export default function PageHero({ label, title, titleAccent, subtitle, children }: PageHeroProps) {
   return (
-    <section className="relative bg-navy-gradient pt-40 pb-20 lg:pt-48 lg:pb-28 overflow-hidden">
-      {/* Grid pattern */}
+    <section className="relative bg-crimson-gradient pt-40 pb-20 lg:pt-48 lg:pb-28 overflow-hidden">
+      {/* Rasterpatroon */}
       <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
-      {/* Decorative glow */}
-      <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gold-500/8 blur-3xl" />
-      <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-navy-500/30 blur-3xl" />
+      <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
+      <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-crimson-900/40 blur-3xl" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
@@ -37,18 +36,14 @@ export default function PageHero({ label, title, titleAccent, subtitle, children
             {titleAccent && (
               <>
                 <br />
-                <em className="text-gold-400 not-italic">{titleAccent}</em>
+                <em className="text-gold-300 not-italic">{titleAccent}</em>
               </>
             )}
           </h1>
-          <p className="mt-5 text-white/65 text-xl leading-relaxed font-sans max-w-xl">
+          <p className="mt-5 text-white/70 text-xl leading-relaxed font-sans max-w-xl">
             {subtitle}
           </p>
-          {children && (
-            <div className="mt-8">
-              {children}
-            </div>
-          )}
+          {children && <div className="mt-8">{children}</div>}
         </div>
       </div>
     </section>

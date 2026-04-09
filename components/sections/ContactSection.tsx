@@ -30,9 +30,9 @@ const contactInfo = [
     ),
   },
   {
-    label: 'Adres',
-    value: 'Groesbeekseweg 2, 6524 DA Nijmegen',
-    href:  'https://maps.google.com/?q=Groesbeekseweg+2+6524DA+Nijmegen',
+    label:    'Adres',
+    value:    'Groesbeekseweg 2, 6524 DA Nijmegen',
+    href:     'https://maps.google.com/?q=Groesbeekseweg+2+6524DA+Nijmegen',
     external: true,
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,17 +57,11 @@ const contactInfo = [
   },
 ]
 
-type FormState = 'idle' | 'loading' | 'success' | 'error'
+type FormState = 'idle' | 'loading' | 'success'
 
 export default function ContactSection({ compact = false }: { compact?: boolean }) {
   const [formState, setFormState] = useState<FormState>('idle')
-  const [formData, setFormData] = useState({
-    name:    '',
-    email:   '',
-    phone:   '',
-    subject: '',
-    message: '',
-  })
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -76,25 +70,15 @@ export default function ContactSection({ compact = false }: { compact?: boolean 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setFormState('loading')
-
-    /*
-      TODO: Koppel dit formulier aan een backend / e-mail service.
-      Opties:
-        - Next.js API Route: /app/api/contact/route.ts met nodemailer
-        - Resend (https://resend.com) voor e-mail
-        - Formspree (https://formspree.io) voor serverless forms
-        - SendGrid
-
-      Tijdelijk: simuleer een succesvolle verzending na 1.5s
-    */
+    // TODO: koppelen aan Resend / Formspree / SendGrid
     await new Promise(r => setTimeout(r, 1500))
     setFormState('success')
   }
 
   const inputClass = `
-    w-full bg-cream-100 border border-navy-700/15 rounded-xl px-4 py-3.5
-    text-navy-700 text-sm font-sans placeholder:text-navy-700/35
-    focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500/30
+    w-full bg-cream-100 border border-dark-700/12 rounded-xl px-4 py-3.5
+    text-dark-700 text-sm font-sans placeholder:text-dark-400
+    focus:outline-none focus:border-crimson-700 focus:ring-1 focus:ring-crimson-700/20
     transition-all duration-200
   `
 
@@ -103,12 +87,10 @@ export default function ContactSection({ compact = false }: { compact?: boolean 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`grid grid-cols-1 ${compact ? 'lg:grid-cols-2' : 'lg:grid-cols-5'} gap-12 lg:gap-16`}>
 
-          {/* Contact info */}
+          {/* Contactgegevens */}
           <AnimatedSection variant="fadeLeft" className={compact ? '' : 'lg:col-span-2'}>
             <span className="section-label">Contact</span>
-            <h2 className="heading-lg mb-5">
-              Neem gerust<br />contact op
-            </h2>
+            <h2 className="heading-lg mb-5">Neem gerust<br />contact op</h2>
             <div className="divider-gold" />
             <p className="body-md mb-10">
               Wij helpen u graag verder. Stuur een bericht, bel ons of kom langs
@@ -118,23 +100,23 @@ export default function ContactSection({ compact = false }: { compact?: boolean 
             <div className="flex flex-col gap-5">
               {contactInfo.map((info) => (
                 <div key={info.label} className="flex items-start gap-4">
-                  <div className="p-2.5 rounded-xl bg-navy-700/8 text-navy-700 shrink-0 mt-0.5">
+                  <div className="p-2.5 rounded-xl bg-crimson-700/8 text-crimson-700 shrink-0 mt-0.5">
                     {info.icon}
                   </div>
                   <div>
-                    <p className="text-xs font-sans font-semibold text-navy-700/50 uppercase tracking-wider mb-0.5">
+                    <p className="text-xs font-sans font-semibold text-dark-400 uppercase tracking-wider mb-0.5">
                       {info.label}
                     </p>
                     {info.href ? (
                       <a
                         href={info.href}
-                        {...(info.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="text-sm font-sans text-navy-700 hover:text-gold-600 transition-colors leading-snug"
+                        {...('external' in info && info.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="text-sm font-sans text-dark-700 hover:text-crimson-700 transition-colors leading-snug"
                       >
                         {info.value}
                       </a>
                     ) : (
-                      <p className="text-sm font-sans text-navy-700 leading-snug">{info.value}</p>
+                      <p className="text-sm font-sans text-dark-700 leading-snug">{info.value}</p>
                     )}
                   </div>
                 </div>
@@ -142,7 +124,7 @@ export default function ContactSection({ compact = false }: { compact?: boolean 
             </div>
           </AnimatedSection>
 
-          {/* Contact form */}
+          {/* Formulier */}
           <AnimatedSection variant="fadeRight" className={compact ? '' : 'lg:col-span-3'}>
             <div className="bg-white rounded-3xl shadow-card p-8 lg:p-10">
               {formState === 'success' ? (
@@ -156,88 +138,55 @@ export default function ContactSection({ compact = false }: { compact?: boolean 
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="font-serif text-2xl font-bold text-navy-700">Bericht ontvangen!</h3>
-                  <p className="text-navy-700/65 text-sm max-w-sm leading-relaxed">
+                  <h3 className="font-serif text-2xl font-bold text-dark-700">Bericht ontvangen!</h3>
+                  <p className="text-dark-500 text-sm max-w-sm leading-relaxed">
                     Bedankt voor uw bericht. Wij nemen zo spoedig mogelijk contact met u op,
                     uiterlijk binnen één werkdag.
                   </p>
                   <button
                     onClick={() => { setFormState('idle'); setFormData({ name: '', email: '', phone: '', subject: '', message: '' }) }}
-                    className="btn-outline-navy text-sm mt-2"
+                    className="btn-outline-crimson text-sm mt-2"
                   >
                     Nieuw bericht sturen
                   </button>
                 </motion.div>
               ) : (
                 <>
-                  <h3 className="font-serif text-2xl font-bold text-navy-700 mb-2">
-                    Stuur een bericht
-                  </h3>
-                  <p className="text-navy-700/55 text-sm mb-8">
-                    Wij reageren binnen één werkdag.
-                  </p>
+                  <h3 className="font-serif text-2xl font-bold text-dark-700 mb-2">Stuur een bericht</h3>
+                  <p className="text-dark-400 text-sm mb-8">Wij reageren binnen één werkdag.</p>
 
                   <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="name" className="block text-xs font-semibold text-navy-700/60 uppercase tracking-wider mb-2">
-                          Naam <span className="text-gold-500">*</span>
+                        <label htmlFor="name" className="block text-xs font-semibold text-dark-400 uppercase tracking-wider mb-2">
+                          Naam <span className="text-crimson-700">*</span>
                         </label>
-                        <input
-                          id="name"
-                          name="name"
-                          type="text"
-                          required
-                          placeholder="Uw volledige naam"
-                          value={formData.name}
-                          onChange={handleChange}
-                          className={inputClass}
-                        />
+                        <input id="name" name="name" type="text" required placeholder="Uw volledige naam"
+                          value={formData.name} onChange={handleChange} className={inputClass} />
                       </div>
                       <div>
-                        <label htmlFor="email" className="block text-xs font-semibold text-navy-700/60 uppercase tracking-wider mb-2">
-                          E-mail <span className="text-gold-500">*</span>
+                        <label htmlFor="email" className="block text-xs font-semibold text-dark-400 uppercase tracking-wider mb-2">
+                          E-mail <span className="text-crimson-700">*</span>
                         </label>
-                        <input
-                          id="email"
-                          name="email"
-                          type="email"
-                          required
-                          placeholder="uw@emailadres.nl"
-                          value={formData.email}
-                          onChange={handleChange}
-                          className={inputClass}
-                        />
+                        <input id="email" name="email" type="email" required placeholder="uw@emailadres.nl"
+                          value={formData.email} onChange={handleChange} className={inputClass} />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="phone" className="block text-xs font-semibold text-navy-700/60 uppercase tracking-wider mb-2">
+                        <label htmlFor="phone" className="block text-xs font-semibold text-dark-400 uppercase tracking-wider mb-2">
                           Telefoonnummer
                         </label>
-                        <input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          placeholder="06 – 00000000"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          className={inputClass}
-                        />
+                        <input id="phone" name="phone" type="tel" placeholder="06 – 00000000"
+                          value={formData.phone} onChange={handleChange} className={inputClass} />
                       </div>
                       <div>
-                        <label htmlFor="subject" className="block text-xs font-semibold text-navy-700/60 uppercase tracking-wider mb-2">
-                          Onderwerp <span className="text-gold-500">*</span>
+                        <label htmlFor="subject" className="block text-xs font-semibold text-dark-400 uppercase tracking-wider mb-2">
+                          Onderwerp <span className="text-crimson-700">*</span>
                         </label>
-                        <select
-                          id="subject"
-                          name="subject"
-                          required
-                          value={formData.subject}
-                          onChange={handleChange}
-                          className={inputClass}
-                        >
+                        <select id="subject" name="subject" required value={formData.subject}
+                          onChange={handleChange} className={inputClass}>
                           <option value="" disabled>Selecteer een dienst…</option>
                           <option value="verhuur">Woning verhuren</option>
                           <option value="aanhuur">Woning huren</option>
@@ -248,33 +197,22 @@ export default function ContactSection({ compact = false }: { compact?: boolean 
                     </div>
 
                     <div>
-                      <label htmlFor="message" className="block text-xs font-semibold text-navy-700/60 uppercase tracking-wider mb-2">
-                        Bericht <span className="text-gold-500">*</span>
+                      <label htmlFor="message" className="block text-xs font-semibold text-dark-400 uppercase tracking-wider mb-2">
+                        Bericht <span className="text-crimson-700">*</span>
                       </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        required
-                        rows={5}
+                      <textarea id="message" name="message" required rows={5}
                         placeholder="Beschrijf uw wensen of vraag…"
-                        value={formData.message}
-                        onChange={handleChange}
-                        className={`${inputClass} resize-none`}
-                      />
+                        value={formData.message} onChange={handleChange}
+                        className={`${inputClass} resize-none`} />
                     </div>
 
-                    <p className="text-[11px] text-navy-700/40 leading-relaxed">
+                    <p className="text-[11px] text-dark-400 leading-relaxed">
                       Door dit formulier te verzenden gaat u akkoord met ons{' '}
-                      <a href="/privacybeleid" className="underline hover:text-navy-700/70 transition-colors">
-                        privacybeleid
-                      </a>.
+                      <a href="/privacybeleid" className="underline hover:text-dark-600 transition-colors">privacybeleid</a>.
                     </p>
 
-                    <button
-                      type="submit"
-                      disabled={formState === 'loading'}
-                      className="btn-primary w-full justify-center text-base py-4 mt-2"
-                    >
+                    <button type="submit" disabled={formState === 'loading'}
+                      className="btn-primary w-full justify-center text-base py-4 mt-2">
                       {formState === 'loading' ? (
                         <>
                           <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">

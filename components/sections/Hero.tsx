@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 
 const ctaCards = [
@@ -15,7 +16,6 @@ const ctaCards = [
     title: 'Woning Verhuren',
     desc:  'Maximaal rendement, minimale zorgen',
     href:  '/verhuur',
-    color: 'from-gold-500/20 to-gold-600/5',
   },
   {
     icon: (
@@ -28,7 +28,6 @@ const ctaCards = [
     title: 'Woning Huren',
     desc:  'Persoonlijke begeleiding bij uw zoektocht',
     href:  '/aanhuur',
-    color: 'from-navy-600/20 to-navy-700/5',
   },
   {
     icon: (
@@ -41,7 +40,6 @@ const ctaCards = [
     title: 'Vastgoedbeheer',
     desc:  'Volledig ontzorgd, professioneel beheer',
     href:  '/vastgoedbeheer',
-    color: 'from-cream-200/20 to-cream-300/5',
   },
 ]
 
@@ -61,23 +59,30 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col justify-center overflow-hidden"
       aria-label="Hero sectie"
     >
-      {/* Background: deep navy gradient — TODO: Replace overlay with actual hero photo */}
-      <div className="absolute inset-0 bg-navy-gradient" />
+      {/* Achtergrondafbeelding */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/hero-bg.png"
+          alt="Nijmegen straatbeeld"
+          fill
+          className="object-cover object-center"
+          priority
+          quality={90}
+        />
+      </div>
 
-      {/* Decorative grid pattern */}
+      {/* Overlay: donker links (tekst), bordeaux tint rechts */}
+      <div className="absolute inset-0 bg-hero-overlay" />
+
+      {/* Subtiel patroon */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
+        className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
-
-      {/* Gold accent circle — top right */}
-      <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl" />
-      {/* Navy lighter circle — bottom left */}
-      <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-navy-500/20 blur-3xl" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 lg:pt-40 lg:pb-24">
         <motion.div
@@ -88,31 +93,31 @@ export default function Hero() {
         >
           {/* Label */}
           <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6">
-            <span className="w-8 h-px bg-gold-400" />
-            <span className="text-gold-400 text-xs font-sans font-semibold tracking-widest uppercase">
-              Nijmegen's vastgoedspecialist
+            <span className="w-8 h-px bg-gold-400/80" />
+            <span className="text-gold-400 text-xs font-sans font-semibold tracking-widest uppercase drop-shadow-sm">
+              Nijmegen&apos;s vastgoedspecialist
             </span>
           </motion.div>
 
-          {/* Main heading */}
+          {/* Hoofdkop */}
           <motion.h1
             variants={fadeUp}
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight"
+            className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight drop-shadow-md"
           >
             Uw vastgoed.<br />
-            <em className="text-gold-400 not-italic">Onze expertise.</em>
+            <em className="text-gold-300 not-italic">Onze expertise.</em>
           </motion.h1>
 
-          {/* Subheading */}
+          {/* Subtitel */}
           <motion.p
             variants={fadeUp}
-            className="mt-6 text-white/70 text-xl leading-relaxed max-w-xl font-sans"
+            className="mt-6 text-white/80 text-xl leading-relaxed max-w-xl font-sans drop-shadow-sm"
           >
             Full-service vastgoedpartner in Nijmegen. Van verhuur en aanhuur
             tot professioneel vastgoedbeheer — wij ontzorgen u volledig.
           </motion.p>
 
-          {/* CTA buttons */}
+          {/* CTA-knoppen */}
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
             <Link href="/contact" className="btn-primary text-base px-8 py-4">
               Gratis adviesgesprek
@@ -130,14 +135,10 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          {/* Trust indicators */}
+          {/* Trust-indicatoren */}
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-6">
-            {[
-              'Jarenlange ervaring',
-              'Persoonlijk contact',
-              'Transparant & eerlijk',
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-2 text-white/60 text-sm font-sans">
+            {['Jarenlange ervaring', 'Persoonlijk contact', 'Transparant & eerlijk'].map((item) => (
+              <div key={item} className="flex items-center gap-2 text-white/70 text-sm font-sans">
                 <svg className="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
@@ -147,7 +148,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Service cards */}
+        {/* Dienstkaarten */}
         <motion.div
           variants={container}
           initial="hidden"
@@ -158,12 +159,12 @@ export default function Hero() {
             <motion.div key={card.title} variants={fadeUp}>
               <Link
                 href={card.href}
-                className="group block bg-white/8 backdrop-blur-sm border border-white/12 rounded-2xl p-6
-                           hover:bg-white/14 hover:border-white/20 transition-all duration-300
-                           hover:shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:-translate-y-0.5"
+                className="group block bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-6
+                           hover:bg-white/18 hover:border-white/25 transition-all duration-300
+                           hover:shadow-[0_8px_32px_rgba(0,0,0,0.25)] hover:-translate-y-0.5"
               >
                 <div className="flex items-start gap-4">
-                  <div className={`p-3 rounded-xl bg-gradient-to-br ${card.color} text-gold-300`}>
+                  <div className="p-3 rounded-xl bg-crimson-700/40 text-gold-300 border border-crimson-600/30">
                     {card.icon}
                   </div>
                   <div className="flex-1">
@@ -185,7 +186,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll-indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

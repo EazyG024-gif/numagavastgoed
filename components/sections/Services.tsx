@@ -6,9 +6,8 @@ const services = [
     number: '01',
     title:  'Woning Verhuren',
     slug:   '/verhuur',
-    color:  'bg-gold-500',
-    textColor: 'text-gold-500',
-    borderHover: 'hover:border-gold-400/40',
+    iconBg: 'bg-crimson-700',
+    textColor: 'text-crimson-700',
     desc: `Wilt u uw woning of appartement verhuren? Numaga begeleidt het volledige
            verhuurproces — van professionele presentatie en screening tot contractopmaak
            en oplevering. U ontvangt maximaal rendement zonder de bijbehorende zorgen.`,
@@ -30,9 +29,8 @@ const services = [
     number: '02',
     title:  'Woning Huren',
     slug:   '/aanhuur',
-    color:  'bg-navy-700',
-    textColor: 'text-navy-700',
-    borderHover: 'hover:border-navy-300/40',
+    iconBg: 'bg-dark-700',
+    textColor: 'text-dark-700',
     desc: `De woningmarkt in Nijmegen is krap. Met Numaga als partner staat u er niet alleen
            voor. Wij kennen de markt door en door, begeleiden u van wenslijst tot sleuteloverdracht
            en staan u ook na intrek volledig bij.`,
@@ -54,9 +52,8 @@ const services = [
     number: '03',
     title:  'Vastgoedbeheer',
     slug:   '/vastgoedbeheer',
-    color:  'bg-cream-300',
-    textColor: 'text-navy-600',
-    borderHover: 'hover:border-cream-300/80',
+    iconBg: 'bg-gold-500',
+    textColor: 'text-gold-600',
     desc: `Volledig administratief en technisch beheer van uw vastgoed — op maat samengesteld.
            Van huurincasso en jaarlijkse indexering tot 24/7 storingsdienst en renovatie­begeleiding.
            U behoudt het rendement, wij nemen de verantwoordelijkheid.`,
@@ -81,12 +78,9 @@ export default function Services() {
     <section className="py-24 lg:py-32 bg-cream-100" id="diensten" aria-label="Onze diensten">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section header */}
         <AnimatedSection className="max-w-2xl mb-16 lg:mb-20">
           <span className="section-label">Onze diensten</span>
-          <h2 className="heading-xl mb-5">
-            Alles onder één dak
-          </h2>
+          <h2 className="heading-xl mb-5">Alles onder één dak</h2>
           <div className="divider-gold" />
           <p className="body-lg">
             Of u nu verhuurt, huurt of uw vastgoed wil laten beheren — Numaga biedt een
@@ -94,40 +88,30 @@ export default function Services() {
           </p>
         </AnimatedSection>
 
-        {/* Service cards */}
         <StaggerContainer className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {services.map((service) => (
             <StaggerItem key={service.title}>
-              <article
-                className={`
-                  group bg-white rounded-3xl p-8 lg:p-10 border border-transparent
-                  ${service.borderHover}
-                  shadow-card hover:shadow-card-lg transition-all duration-400
-                  hover:-translate-y-1 flex flex-col h-full
-                `}
-              >
-                {/* Number + Icon */}
+              <article className="group bg-white rounded-3xl p-8 lg:p-10 border border-transparent
+                hover:border-crimson-700/15 shadow-card hover:shadow-card-lg transition-all duration-400
+                hover:-translate-y-1 flex flex-col h-full">
+
                 <div className="flex items-start justify-between mb-8">
-                  <span className="font-serif text-5xl font-bold text-navy-700/8 select-none leading-none">
+                  <span className="font-serif text-5xl font-bold text-dark-700/6 select-none leading-none">
                     {service.number}
                   </span>
-                  <div className={`p-3.5 rounded-2xl ${service.color} text-white shadow-md`}>
+                  <div className={`p-3.5 rounded-2xl ${service.iconBg} text-white shadow-md`}>
                     {service.icon}
                   </div>
                 </div>
 
-                {/* Content */}
-                <h3 className="heading-sm mb-4 group-hover:text-gold-600 transition-colors duration-300">
+                <h3 className="heading-sm mb-4 group-hover:text-crimson-700 transition-colors duration-300">
                   {service.title}
                 </h3>
-                <p className="body-md flex-1 mb-8">
-                  {service.desc}
-                </p>
+                <p className="body-md flex-1 mb-8">{service.desc}</p>
 
-                {/* Feature list */}
                 <ul className="flex flex-col gap-2.5 mb-8">
                   {service.features.map((feat) => (
-                    <li key={feat} className="flex items-center gap-3 text-sm text-navy-700/70">
+                    <li key={feat} className="flex items-center gap-3 text-sm text-dark-500">
                       <svg className={`w-4 h-4 shrink-0 ${service.textColor}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
@@ -136,13 +120,10 @@ export default function Services() {
                   ))}
                 </ul>
 
-                {/* CTA */}
                 <Link
                   href={service.slug}
-                  className={`
-                    inline-flex items-center gap-2 text-sm font-sans font-semibold
-                    ${service.textColor} group-hover:gap-3 transition-all duration-200
-                  `}
+                  className={`inline-flex items-center gap-2 text-sm font-sans font-semibold
+                    ${service.textColor} group-hover:gap-3 transition-all duration-200`}
                 >
                   Meer informatie
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

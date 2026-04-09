@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import PageHero  from '@/components/sections/PageHero'
 import CTABanner from '@/components/sections/CTABanner'
 import AnimatedSection, { StaggerContainer, StaggerItem } from '@/components/ui/AnimatedSection'
@@ -63,7 +64,7 @@ const services = [
 
 const usps = [
   'Transparant over beschikbaar aanbod en kosten',
-  'Snel en bereikbaar — wij reageren binnen één werkdag',
+  'Snel en bereikbaar — reactie binnen één werkdag',
   'Geen onverwachte kosten of verborgen tarieven',
   'Internationaal huren? Wij spreken ook Engels',
   'Uitgebreid netwerk in Nijmegen en omgeving',
@@ -80,12 +81,8 @@ export default function AanhuurPage() {
         subtitle="De woningmarkt in Nijmegen is krap. Met Numaga als uw persoonlijke huurbegeleider staat u er niet alleen voor — van wenslijst tot de sleutel in uw hand."
       >
         <div className="flex flex-wrap gap-4">
-          <Link href="/contact" className="btn-primary">
-            Aanmelden als woningzoekende
-          </Link>
-          <a href="tel:0243605505" className="btn-outline">
-            Bel ons direct
-          </a>
+          <Link href="/contact" className="btn-primary">Aanmelden als woningzoekende</Link>
+          <a href="tel:0243605505" className="btn-outline">Bel ons direct</a>
         </div>
       </PageHero>
 
@@ -97,7 +94,7 @@ export default function AanhuurPage() {
               <span className="section-label">Huren in Nijmegen</span>
               <h2 className="heading-xl mb-5">
                 De markt is krap.<br />
-                <span className="text-gold-500">Wij kennen de weg.</span>
+                <span className="text-crimson-700">Wij kennen de weg.</span>
               </h2>
               <div className="divider-gold" />
               <p className="body-lg mb-4">
@@ -111,8 +108,8 @@ export default function AanhuurPage() {
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {usps.map((usp) => (
-                  <li key={usp} className="flex items-center gap-3 text-sm text-navy-700/70">
-                    <svg className="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <li key={usp} className="flex items-center gap-3 text-sm text-dark-500">
+                    <svg className="w-4 h-4 text-crimson-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                     </svg>
                     {usp}
@@ -122,26 +119,21 @@ export default function AanhuurPage() {
             </AnimatedSection>
 
             <AnimatedSection variant="fadeRight">
-              {/*
-                TODO: Vervang dit door een afbeelding van een woning of sfeervolle buurtfoto Nijmegen.
-                Aanbevolen: /public/images/nijmegen-woning.jpg (800×600px)
-              */}
-              <div className="relative bg-navy-gradient rounded-3xl aspect-[4/3] overflow-hidden">
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-                  <svg className="w-16 h-16 text-gold-400/50 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                  </svg>
-                  <p className="text-white/40 text-sm">TODO: Sfeervolle afbeelding Nijmegen</p>
-                </div>
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-card-lg">
+                <Image
+                  src="/images/nijmegen-woning.png"
+                  alt="Karakteristiek pand in Nijmegen"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
             </AnimatedSection>
           </div>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Stappen */}
       <section className="py-24 lg:py-32 bg-cream-100" aria-label="Onze aanhuurstappen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection className="max-w-2xl mb-16">
@@ -149,7 +141,7 @@ export default function AanhuurPage() {
             <h2 className="heading-xl mb-5">Zo begeleidt Numaga u</h2>
             <div className="divider-gold" />
             <p className="body-lg">
-              Een persoonlijke begeleiding van vier stappen die u zeker stelt van de juiste woning
+              Persoonlijke begeleiding in vier stappen die u de zekerheid geeft van de juiste woning
               en een correct contract.
             </p>
           </AnimatedSection>
@@ -159,17 +151,17 @@ export default function AanhuurPage() {
               <StaggerItem key={service.title}>
                 <div className="bg-white rounded-2xl p-8 shadow-card hover:shadow-card-lg hover:-translate-y-0.5 transition-all duration-300 group">
                   <div className="flex items-start gap-5 mb-5">
-                    <div className="p-3.5 rounded-2xl bg-gold-500/10 text-gold-600 shrink-0 group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
+                    <div className="p-3.5 rounded-2xl bg-crimson-700/10 text-crimson-700 shrink-0 group-hover:bg-crimson-700 group-hover:text-white transition-all duration-300">
                       {service.icon}
                     </div>
-                    <span className="font-serif text-4xl font-bold text-navy-700/6 leading-none select-none pt-1.5">
+                    <span className="font-serif text-4xl font-bold text-dark-700/6 leading-none select-none pt-1.5">
                       {service.number}
                     </span>
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-navy-700 mb-3 group-hover:text-gold-600 transition-colors">
+                  <h3 className="font-serif text-xl font-bold text-dark-700 mb-3 group-hover:text-crimson-700 transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-navy-700/65 leading-relaxed">{service.desc}</p>
+                  <p className="text-sm text-dark-500 leading-relaxed">{service.desc}</p>
                 </div>
               </StaggerItem>
             ))}
