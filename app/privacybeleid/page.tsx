@@ -17,9 +17,9 @@ export default function PrivacybeleidPage() {
 
       <section className="py-20 lg:py-28 bg-cream-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="prose prose-navy max-w-none">
+          <div className="prose max-w-none">
             <div className="bg-white rounded-3xl shadow-card p-8 lg:p-12">
-              <div className="flex items-center gap-3 mb-8 pb-8 border-b border-navy-700/10">
+              <div className="flex items-center gap-3 mb-8 pb-8 border-b border-dark-700/10">
                 <div className="p-2.5 rounded-xl bg-gold-500/10 text-gold-600">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
@@ -27,19 +27,19 @@ export default function PrivacybeleidPage() {
                     />
                   </svg>
                 </div>
-                <p className="text-xs font-sans text-navy-700/50 uppercase tracking-widest font-semibold">
+                <p className="text-xs font-sans text-dark-400 uppercase tracking-widest font-semibold">
                   Laatste update: 17 juli 2024
                 </p>
               </div>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Verwerkingsverantwoordelijke</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Verwerkingsverantwoordelijke</h2>
+                <p className="text-dark-600 text-sm leading-relaxed">
                   Numaga Vastgoed is de verwerkingsverantwoordelijke voor de persoonsgegevens die worden
                   verzameld via onze diensten, website en sociale mediakanalen.
                 </p>
-                <div className="mt-4 p-4 bg-cream-100 rounded-xl text-sm text-navy-700/70 space-y-1">
-                  <p><strong className="text-navy-700">Numaga Vastgoed</strong></p>
+                <div className="mt-4 p-4 bg-cream-100 rounded-xl text-sm text-dark-600 space-y-1">
+                  <p><strong className="text-dark-700">Numaga Vastgoed</strong></p>
                   <p>Groesbeekseweg 2, 6524 DA Nijmegen</p>
                   <p>KVK: 56565097 · BTW: NLO01876967B17</p>
                   <p>
@@ -53,11 +53,11 @@ export default function PrivacybeleidPage() {
               </section>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Welke gegevens verwerken wij?</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed mb-3">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Welke gegevens verwerken wij?</h2>
+                <p className="text-dark-600 text-sm leading-relaxed mb-3">
                   Numaga Vastgoed verwerkt de volgende persoonsgegevens:
                 </p>
-                <ul className="space-y-2 text-sm text-navy-700/70">
+                <ul className="space-y-2 text-sm text-dark-600">
                   {[
                     'Naam (voor- en achternaam)',
                     'Geslacht, geboortedatum en geboorteplaats',
@@ -74,11 +74,11 @@ export default function PrivacybeleidPage() {
               </section>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Doel van de verwerking</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed mb-3">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Doel van de verwerking</h2>
+                <p className="text-dark-600 text-sm leading-relaxed mb-3">
                   Wij verwerken uw gegevens voor de volgende doeleinden:
                 </p>
-                <ul className="space-y-2 text-sm text-navy-700/70">
+                <ul className="space-y-2 text-sm text-dark-600">
                   {[
                     'Het uitvoeren van een overeenkomst of contract',
                     'Facturatie en dienstverlening',
@@ -96,16 +96,16 @@ export default function PrivacybeleidPage() {
               </section>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Rechtsgrondslag</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Rechtsgrondslag</h2>
+                <p className="text-dark-600 text-sm leading-relaxed">
                   Wij verwerken uw gegevens op basis van uw toestemming, de uitvoering van een overeenkomst,
                   een wettelijke verplichting of een gerechtvaardigd belang van Numaga Vastgoed.
                 </p>
               </section>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Delen met derden</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Delen met derden</h2>
+                <p className="text-dark-600 text-sm leading-relaxed">
                   Numaga Vastgoed deelt uw gegevens alleen met derden voor zover dit noodzakelijk is voor de
                   dienstverlening. Wij verkopen uw gegevens nooit aan derden. Gegevens worden alleen verstrekt
                   indien wettelijk verplicht of ter voorkoming van fraude.
@@ -113,16 +113,16 @@ export default function PrivacybeleidPage() {
               </section>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Beveiliging</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Beveiliging</h2>
+                <p className="text-dark-600 text-sm leading-relaxed">
                   Wij nemen passende technische en organisatorische maatregelen om uw persoonsgegevens te
                   beschermen tegen ongeautoriseerde toegang, verlies of misbruik.
                 </p>
               </section>
 
               <section className="mb-10">
-                <h2 className="font-serif text-2xl font-bold text-navy-700 mb-4">Uw rechten</h2>
-                <p className="text-navy-700/70 text-sm leading-relaxed mb-3">
+                <h2 className="font-serif text-2xl font-bold text-dark-700 mb-4">Uw rechten</h2>
+                <p className="text-dark-600 text-sm leading-relaxed mb-3">
                   U heeft het recht op inzage, correctie, verwijdering en overdraagbaarheid van uw gegevens.
                   U kunt bezwaar maken tegen marketingcommunicatie door een e-mail te sturen naar:
                 </p>
@@ -139,7 +139,7 @@ export default function PrivacybeleidPage() {
                 </a>
               </section>
 
-              <div className="pt-8 border-t border-navy-700/10 text-xs text-navy-700/40 font-sans">
+              <div className="pt-8 border-t border-dark-700/10 text-xs text-dark-400 font-sans">
                 Numaga Vastgoed · Groesbeekseweg 2, 6524 DA Nijmegen · KVK: 56565097
               </div>
             </div>

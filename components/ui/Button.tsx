@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ReactNode } from 'react'
 import { clsx } from 'clsx'
 
-type Variant = 'primary' | 'secondary' | 'outline' | 'outline-navy' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'outline' | 'outline-crimson' | 'ghost'
 type Size    = 'sm' | 'md' | 'lg'
 
 interface ButtonProps {
@@ -21,10 +21,10 @@ interface ButtonProps {
 
 const variantStyles: Record<Variant, string> = {
   primary:      'bg-gold-500 text-white hover:bg-gold-600 hover:shadow-gold active:scale-[0.98]',
-  secondary:    'bg-navy-700 text-white hover:bg-navy-800 hover:shadow-navy active:scale-[0.98]',
-  outline:      'border-2 border-white text-white hover:bg-white hover:text-navy-700 active:scale-[0.98]',
-  'outline-navy': 'border-2 border-navy-700 text-navy-700 hover:bg-navy-700 hover:text-white active:scale-[0.98]',
-  ghost:        'text-navy-700 hover:bg-navy-700/5 active:scale-[0.98]',
+  secondary:    'bg-crimson-700 text-white hover:bg-crimson-800 hover:shadow-crimson active:scale-[0.98]',
+  outline:      'border-2 border-white text-white hover:bg-white hover:text-dark-700 active:scale-[0.98]',
+  'outline-crimson': 'border-2 border-dark-700 text-dark-700 hover:bg-crimson-700 hover:text-white active:scale-[0.98]',
+  ghost:        'text-dark-700 hover:bg-dark-700/5 active:scale-[0.98]',
 }
 
 const sizeStyles: Record<Size, string> = {

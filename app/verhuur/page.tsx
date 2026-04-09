@@ -135,14 +135,14 @@ export default function VerhuurPage() {
                     <div className="p-3 rounded-xl bg-gold-500/10 text-gold-600 shrink-0 group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
                       {step.icon}
                     </div>
-                    <span className="font-serif text-4xl font-bold text-navy-700/6 leading-none select-none pt-1">
+                    <span className="font-serif text-4xl font-bold text-dark-700/6 leading-none select-none pt-1">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-navy-700 mb-2 group-hover:text-gold-600 transition-colors">
+                  <h3 className="font-serif text-lg font-bold text-dark-700 mb-2 group-hover:text-gold-600 transition-colors">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-navy-700/65 leading-relaxed">{step.desc}</p>
+                  <p className="text-sm text-dark-600 leading-relaxed">{step.desc}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -165,7 +165,7 @@ export default function VerhuurPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Particulieren */}
             <AnimatedSection variant="fadeLeft">
-              <div className="bg-cream-100 rounded-2xl p-8 border border-navy-700/8">
+              <div className="bg-cream-100 rounded-2xl p-8 border border-dark-700/8">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="p-2.5 rounded-xl bg-gold-500/15 text-gold-600">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,11 +174,11 @@ export default function VerhuurPage() {
                       />
                     </svg>
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-navy-700">Particulieren</h3>
+                  <h3 className="font-serif text-xl font-bold text-dark-700">Particulieren</h3>
                 </div>
                 <ul className="flex flex-col gap-3">
                   {screeningDocs.particulier.map((doc) => (
-                    <li key={doc} className="flex items-center gap-3 text-sm text-navy-700/70">
+                    <li key={doc} className="flex items-center gap-3 text-sm text-dark-600">
                       <svg className="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
@@ -191,21 +191,21 @@ export default function VerhuurPage() {
 
             {/* Zakelijk */}
             <AnimatedSection variant="fadeRight">
-              <div className="bg-cream-100 rounded-2xl p-8 border border-navy-700/8">
+              <div className="bg-cream-100 rounded-2xl p-8 border border-dark-700/8">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2.5 rounded-xl bg-navy-700/10 text-navy-700">
+                  <div className="p-2.5 rounded-xl bg-dark-700/10 text-dark-700">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                         d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
                       />
                     </svg>
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-navy-700">Zakelijke huurders</h3>
+                  <h3 className="font-serif text-xl font-bold text-dark-700">Zakelijke huurders</h3>
                 </div>
                 <ul className="flex flex-col gap-3">
                   {screeningDocs.zakelijk.map((doc) => (
-                    <li key={doc} className="flex items-center gap-3 text-sm text-navy-700/70">
-                      <svg className="w-4 h-4 text-navy-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={doc} className="flex items-center gap-3 text-sm text-dark-600">
+                      <svg className="w-4 h-4 text-dark-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
                       {doc}

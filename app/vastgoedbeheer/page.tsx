@@ -116,13 +116,13 @@ export default function VastgoedbeheerPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-serif text-2xl font-bold text-navy-700">Administratief beheer</h3>
-                    <p className="text-sm text-navy-700/55 mt-0.5">Financieel & juridisch</p>
+                    <h3 className="font-serif text-2xl font-bold text-dark-700">Administratief beheer</h3>
+                    <p className="text-sm text-dark-500 mt-0.5">Financieel & juridisch</p>
                   </div>
                 </div>
                 <ul className="flex flex-col gap-3">
                   {adminServices.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-sm text-navy-700/70">
+                    <li key={item} className="flex items-center gap-3 text-sm text-dark-600">
                       <svg className="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
@@ -137,7 +137,7 @@ export default function VastgoedbeheerPage() {
             <AnimatedSection variant="fadeRight">
               <div className="bg-white rounded-3xl p-8 lg:p-10 shadow-card h-full">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="p-3.5 rounded-2xl bg-navy-700 text-white shadow-navy">
+                  <div className="p-3.5 rounded-2xl bg-crimson-700 text-white shadow-crimson">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                         d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
@@ -146,14 +146,14 @@ export default function VastgoedbeheerPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-serif text-2xl font-bold text-navy-700">Technisch beheer</h3>
-                    <p className="text-sm text-navy-700/55 mt-0.5">Onderhoud & storingen</p>
+                    <h3 className="font-serif text-2xl font-bold text-dark-700">Technisch beheer</h3>
+                    <p className="text-sm text-dark-500 mt-0.5">Onderhoud & storingen</p>
                   </div>
                 </div>
                 <ul className="flex flex-col gap-3">
                   {techServices.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-sm text-navy-700/70">
-                      <svg className="w-4 h-4 text-navy-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={item} className="flex items-center gap-3 text-sm text-dark-600">
+                      <svg className="w-4 h-4 text-dark-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
                       {item}
@@ -186,30 +186,30 @@ export default function VastgoedbeheerPage() {
                   className={`
                     relative rounded-3xl p-8 flex flex-col h-full border transition-all duration-300
                     ${pkg.highlight
-                      ? 'bg-navy-700 text-white border-navy-700 shadow-navy hover:shadow-[0_20px_60px_rgba(27,43,75,0.35)]'
-                      : 'bg-cream-100 border-navy-700/10 shadow-card hover:shadow-card-lg'
+                      ? 'bg-crimson-700 text-white border-dark-700 shadow-crimson hover:shadow-[0_20px_60px_rgba(139,31,31,0.35)]'
+                      : 'bg-cream-100 border-dark-700/10 shadow-card hover:shadow-card-lg'
                     }
                     hover:-translate-y-1
                   `}
                 >
                   {pkg.highlight && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                      <span className="bg-gold-500 text-navy-900 text-xs font-semibold px-4 py-1.5 rounded-full shadow-gold">
+                      <span className="bg-gold-500 text-dark-900 text-xs font-semibold px-4 py-1.5 rounded-full shadow-gold">
                         Meest gekozen
                       </span>
                     </div>
                   )}
 
-                  <h3 className={`font-serif text-2xl font-bold mb-2 ${pkg.highlight ? 'text-white' : 'text-navy-700'}`}>
+                  <h3 className={`font-serif text-2xl font-bold mb-2 ${pkg.highlight ? 'text-white' : 'text-dark-700'}`}>
                     {pkg.name}
                   </h3>
-                  <p className={`text-sm leading-relaxed mb-8 ${pkg.highlight ? 'text-white/65' : 'text-navy-700/60'}`}>
+                  <p className={`text-sm leading-relaxed mb-8 ${pkg.highlight ? 'text-white/65' : 'text-dark-500'}`}>
                     {pkg.desc}
                   </p>
 
                   <ul className="flex flex-col gap-3 flex-1 mb-8">
                     {pkg.features.map((feat) => (
-                      <li key={feat} className={`flex items-center gap-3 text-sm ${pkg.highlight ? 'text-white/80' : 'text-navy-700/70'}`}>
+                      <li key={feat} className={`flex items-center gap-3 text-sm ${pkg.highlight ? 'text-white/80' : 'text-dark-600'}`}>
                         <svg
                           className={`w-4 h-4 shrink-0 ${pkg.highlight ? 'text-gold-400' : 'text-gold-500'}`}
                           fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -225,7 +225,7 @@ export default function VastgoedbeheerPage() {
                     href="/contact"
                     className={`
                       btn w-full justify-center
-                      ${pkg.highlight ? 'bg-gold-500 text-white hover:bg-gold-400' : 'border-2 border-navy-700 text-navy-700 hover:bg-navy-700 hover:text-white'}
+                      ${pkg.highlight ? 'bg-gold-500 text-white hover:bg-gold-400' : 'border-2 border-dark-700 text-dark-700 hover:bg-crimson-700 hover:text-white'}
                     `}
                   >
                     Offerte aanvragen
